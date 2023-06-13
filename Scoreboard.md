@@ -23,9 +23,13 @@ def nfl_espn_scoreboard:
   | "event_id,event_status,date,title,field,team,win,linescore,total\n" + .;
 ```
 
+## Download
+
 ```sh
 curl -o scoreboard.json 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?limit=1000&dates=2023'
 ```
+
+## Examples
 
 **Recursively delete keys**
 
@@ -379,5 +383,21 @@ jq -r 'include "nflutils"; nfl_espn_scoreboard' scoreboard.json | column -s, -t
 401437950  STATUS_FINAL      2023-01-08T18:00Z  MIN @ CHI   away   MIN   true   6-10-7-6     29
 401437951  STATUS_FINAL      2023-01-08T18:00Z  BAL @ CIN   home   CIN   true   10-14-3-0    27
 401437951  STATUS_FINAL      2023-01-08T18:00Z  BAL @ CIN   away   BAL   false  0-7-6-3      16
-
+...
+401547635  STATUS_SCHEDULED  2023-12-31T18:00Z  SF @ WSH    home   WSH   null   --           0
+401547635  STATUS_SCHEDULED  2023-12-31T18:00Z  SF @ WSH    away   SF    null   --           0
+401547629  STATUS_SCHEDULED  2023-12-31T18:00Z  CAR @ JAX   home   JAX   null   --           0
+401547629  STATUS_SCHEDULED  2023-12-31T18:00Z  CAR @ JAX   away   CAR   null   --           0
+401547625  STATUS_SCHEDULED  2023-12-31T18:00Z  MIA @ BAL   home   BAL   null   --           0
+401547625  STATUS_SCHEDULED  2023-12-31T18:00Z  MIA @ BAL   away   MIA   null   --           0
+401547631  STATUS_SCHEDULED  2023-12-31T18:00Z  TEN @ HOU   home   HOU   null   --           0
+401547631  STATUS_SCHEDULED  2023-12-31T18:00Z  TEN @ HOU   away   TEN   null   --           0
+401547636  STATUS_SCHEDULED  2023-12-31T21:05Z  PIT @ SEA   home   SEA   null   --           0
+401547636  STATUS_SCHEDULED  2023-12-31T21:05Z  PIT @ SEA   away   PIT   null   --           0
+401547630  STATUS_SCHEDULED  2023-12-31T21:25Z  LAC @ DEN   home   DEN   null   --           0
+401547630  STATUS_SCHEDULED  2023-12-31T21:25Z  LAC @ DEN   away   LAC   null   --           0
+401547235  STATUS_SCHEDULED  2023-12-31T21:25Z  CIN @ KC    home   KC    null   --           0
+401547235  STATUS_SCHEDULED  2023-12-31T21:25Z  CIN @ KC    away   CIN   null   --           0
+401547637  STATUS_SCHEDULED  2024-01-01T01:20Z  GB @ MIN    home   MIN   null   --           0
+401547637  STATUS_SCHEDULED  2024-01-01T01:20Z  GB @ MIN    away   GB    null   --           0
 </pre></details>
