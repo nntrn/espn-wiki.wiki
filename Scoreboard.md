@@ -1,4 +1,4 @@
-## Functions
+# Functions
 
 ```jq
 # file: nfl.jq
@@ -23,13 +23,13 @@ def nfl_espn_scoreboard:
   | "event_id,event_status,date,title,field,team,win,linescore,total\n" + .;
 ```
 
-## Download
+# Download
 
 ```sh
 curl -o scoreboard.json 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?limit=1000&dates=2023'
 ```
 
-## Examples
+# Examples
 
 **Recursively delete keys**
 
