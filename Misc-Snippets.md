@@ -1,6 +1,22 @@
-<br><br><br>
+# Answered Questions
+
 Questions I answered on [ESPN API Cheatsheet for NFL](https://gist.github.com/nntrn/ee26cb2a0716de0947a0a4e9a157bc1c)
-<br><br><br>
+
+<details><summary>Build Code</summary>
+
+```sh
+curl -o comments.json 'https://api.github.com/gists/ee26cb2a0716de0947a0a4e9a157bc1c/comments?per_page=100'
+jq -r --arg gist_url 'https://gist.github.com/nntrn/ee26cb2a0716de0947a0a4e9a157bc1c' 'map(
+  select((.author_association=="OWNER") and (.body|contains("http")))
+  | [
+      "\(.body | gsub("@[^\\s]+[\\s:-]?";"";"x") | gsub("[\\r]";"";"x"))",
+      "\n  ",
+      "\n<sub>*Answered on \(.created_at|strptime("%Y-%m-%dT%H:%M:%SZ")|strflocaltime("%c"))* &mdash; [#\(.id)](\($gist_url)?permalink_comment_id=\(.id)#gistcomment-\(.id))</sub>"
+    ] | join("")
+) | join("\n\n\("-"*80)\n\n")|gsub("\n[\n]{2,}";"\n\n")' comments.json | pbcopy
+```
+
+</details>
 
 ---
 
