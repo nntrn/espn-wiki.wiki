@@ -1,6 +1,3 @@
-# Betting Endpoints
-
-
 **Spread and O/U odds with winner**:  
 [sports.core.api.espn.com/v2/sports/football/leagues/nfl/teams/**:TEAM_ID**/odds/1002/past-performances?limit=200][1]
 
