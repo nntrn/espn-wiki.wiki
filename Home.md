@@ -2,6 +2,21 @@
 > This page is updated more frequently on  
 > https://gist.github.com/nntrn/ee26cb2a0716de0947a0a4e9a157bc1c
 
+
+- **{YEAR}**: Football season (`YYYY`)
+- **{TEAM_ID}**: 1-32 ([view all](https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2021/teams))
+- **{ATHLETE_ID}**: [view all](https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/athletes?limit=1000&active=true)
+- **{LEAGUE_ID}**: Fantasy league id
+- **{BET_PROVIDER_ID}**: [view all](https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/providers?limit=100)
+- **{SEASONTYPE}**:
+  * **1**: Preseason (Weeks 1-4)  
+  * **2**: Regular Season (Weeks 1-18)
+  * **3**: Post Season  
+    + Week 1: Wild Card Round  
+    + Week 2: Divisional Round  
+    + Week 3: Conference Championships  
+    + Week 4: Super Bowl
+
 ## Api Endpoints
 
 - **Athletes**:  
