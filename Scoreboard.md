@@ -1,3 +1,15 @@
+# Endpoints
+
+Headers:  
+https://site.api.espn.com/apis/personalized/v2/scoreboard/header?league=nfl&sport=football
+
+
+# Download
+
+```sh
+curl -o scoreboard.json 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?limit=1000&dates=2023'
+```
+
 # Functions
 
 ```jq
@@ -23,11 +35,6 @@ def nfl_espn_scoreboard:
   | "event_id,event_status,date,title,field,team,win,linescore,total\n" + .;
 ```
 
-# Download
-
-```sh
-curl -o scoreboard.json 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?limit=1000&dates=2023'
-```
 
 # Examples
 
